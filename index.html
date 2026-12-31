@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>COSMOS - Space Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="./assets/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" href="./assets/images/favicon.png" />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <aside id="side">
+      <div class="logo">
+        <i class="fa-solid fa-rocket box"></i>
+        <div><b class="grad">COSMOS</b><small>Space Dashboard</small></div>
+      </div>
+      <nav>
+        <a href="#today"><i class="fa-solid fa-image"></i>Today in Space</a>
+        <a href="#launches"><i class="fa-solid fa-rocket"></i>Launches</a>
+        <a href="#planets"><i class="fa-solid fa-earth-americas"></i>Planets</a>
+      </nav>
+      <div class="user">
+        <i class="fa-solid fa-user box"></i>
+        <div><b>Space Explorer</b><small>explorer@cosmos.space</small></div>
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" class="btn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <h1 class="grad">Space Explorer Dashboard</h1>
+          <small>Real-time space data from NASA &amp; SpaceDevs</small>
+        </div>
+        <div class="stats">
+          <span><i class="dot"></i>Live Data</span
+          ><span
+            ><i class="fa-solid fa-earth-americas blue"></i
+            ><b>8 Planets</b></span
+          ><span
+            ><i class="fa-solid fa-rocket purple"></i
+            ><b id="count">10 Launches</b></span
+          >
+        </div>
+      </header>
+
+      <section id="today">
+        <div class="head">
+          <div>
+            <h2>Today in Space</h2>
+            <p id="sub">Astronomy Picture of the Day</p>
+          </div>
+          <div class="controls">
+            <label class="date"
+              ><i class="fa-regular fa-calendar"></i><span id="dateText"></span
+              ><input type="date" id="date" min="1995-06-16"
+            /></label>
+            <button class="btn primary" id="load">
+              <i class="fa-solid fa-magnifying-glass"></i> Load
+            </button>
+            <button class="btn" id="todayBtn">Today</button>
+          </div>
+        </div>
+        <div class="row g-4 apod">
+          <div class="col-xl-8">
+            <div class="card media">
+              <div id="media"></div>
+              <div class="overlay">
+                <button class="btn w-100">
+                  <i class="fa-solid fa-expand"></i> View Full Resolution
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card">
+              <h3 id="title">Loading...</h3>
+              <p class="muted">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="when">Loading...</span>
+              </p>
+              <p id="desc">Loading description...</p>
+            </div>
+            <div class="card">
+              <h4>
+                <i class="fa-solid fa-circle-info blue"></i> Image Details
+              </h4>
+              <dl id="details"></dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="launches">
+        <h2>Upcoming Launches</h2>
+        <p>Real-time tracking of the next missions to space</p>
+        <div id="featured"></div>
+        <h3>All Upcoming Launches</h3>
+        <div
+          id="grid"
+          class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4"
+        ></div>
+      </section>
+
+      <section id="planets">
+        <h2>Explore Our Solar System</h2>
+        <p>
+          Discover the planets, moons, and celestial bodies in our cosmic
+          neighborhood
+        </p>
+        <div id="picker" class="row flex-nowrap g-2 my-3"></div>
+        <div class="row g-4" id="planet"></div>
+        <h3>Planet Comparison</h3>
+        <div class="card table-responsive p-0">
+          <table>
+            <thead>
+              <tr>
+                <th>Planet</th>
+                <th>Distance (AU)</th>
+                <th>Diameter (km)</th>
+                <th>Mass (Earth=1)</th>
+                <th>Orbital Period</th>
+                <th>Moons</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal"></dialog>
+    <script src="./assets/main.js"></script>
+  </body>
+</html>
